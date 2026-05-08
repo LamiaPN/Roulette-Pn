@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin – Console de la roulette</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="CSS/admin.css">
+</head>
+<body>
+
+<div class="admin-wrapper">
+
+  <!-- ── En-tête ── -->
+  <header class="admin-header">
+    <h1>⚙️ Console d'administration</h1>
+    <a href="index.html" class="back-link">← Retour à la roulette</a>
+  </header>
+
+  <!-- ── Navigation ── -->
+  <nav class="tabs" role="tablist" aria-label="Sections d'administration">
+    <button class="tab-btn active" data-tab="participants" role="tab" aria-selected="true">Participants</button>
+    <button class="tab-btn"        data-tab="segments"    role="tab" aria-selected="false">Lots (segments)</button>
+    <button class="tab-btn"        data-tab="config"      role="tab" aria-selected="false">Couleurs</button>
+    <button class="tab-btn"        data-tab="stats"       role="tab" aria-selected="false">Statistiques</button>
+  </nav>
+
+  <!-- ══════════════════════════════════════
+       ONGLET 1 – PARTICIPANTS
+  ══════════════════════════════════════ -->
+  <div id="tab-participants" class="tab-panel">
+
+    <div class="section-card">
+      <h2>
+        Participations
+        <span class="count-badge" id="participantCount">0</span>
+      </h2>
+
+      <!-- Barre d'outils -->
+      <div class="toolbar">
+        <input type="text" id="searchInput" placeholder="Rechercher par nom, email ou résultat…" aria-label="Filtrer les participations">
+        <button id="exportCSV"  class="btn btn-green"   title="Télécharger CSV (compatible Excel)">⬇ CSV</button>
+        <button id="exportJSON" class="btn btn-gray"    title="Télécharger JSON">⬇ JSON</button>
+        <button id="exportTXT"  class="btn btn-outline" title="Télécharger TXT">⬇ TXT</button>
+        <button id="clearData"  class="btn btn-danger"  title="Supprimer toutes les participations">🗑 Tout effacer</button>
+      </div>
+
+      <!-- Tableau -->
+      <div class="table-wrap">
+        <table aria-label="Liste des participations">
+          <thead>
+            <tr>
+              <th scope="col">Nom</th>
+              <th scope="col">Email</th>
+              <th scope="col">Résultat</th>
+              <th scope="col">Date</th>
+              <th scope="col" aria-label="Actions"></th>
+            </tr>
+          </thead>
+          <tbody id="participantsTbody">
+            <tr><td colspan="5" class="empty-row">Aucune participation.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div><!-- .section-card -->
+  </div><!-- #tab-participants -->
+
+
+  <!-- ══════════════════════════════════════
+       ONGLET 2 – SEGMENTS / LOTS
+  ══════════════════════════════════════ -->
+  <div id="tab-segments" class="tab-panel hidden">
+
+    <div class="section-card">
+      <h2>Lots de la roulette</h2>
+
+      <p style="font-size:0.85rem;color:var(--gris-text);margin-bottom:18px">
+        Modifiez les lots, couleurs, poids de probabilité et stocks. Cliquez <strong>Sauvegarder</strong> pour appliquer.
+      </p>
+
+      <!-- Entête colonnes -->
+      <div style="display:grid;grid-template-columns:44px 1fr auto 28px;gap:10px;padding:0 14px;margin-bottom:6px;font-size:0.72rem;font-weight:700;color:var(--gris-text);text-transform:uppercase;letter-spacing:0.04em">
+        <span>Couleur</span><span>Nom du lot</span><span style="display:flex;gap:56px"><span>Poids</span><span>Stock</span></span><span></span>
+      </div>
+
+      <div id="segmentsList"></div>
+
+      <div style="display:flex;gap:10px;margin-top:4px">
+        <button id="addSegment"   class="btn btn-outline">+ Ajouter un lot</button>
+        <button id="saveSegments" class="btn btn-green">💾 Sauvegarder</button>
+      </div>
+
+      <p style="font-size:0.78rem;color:var(--gris-text);margin-top:14px">
+        <strong>Poids</strong> = probabilité relative (ex. poids 20 = deux fois plus probable que poids 10).<br>
+        <strong>Stock</strong> = laisser vide pour un stock illimité.
+      </p>
+    </div>
+
+  </div><!-- #tab-segments -->
+
+
+  <!-- ══════════════════════════════════════
+       ONGLET 3 – CONFIGURATION COULEURS
+  ══════════════════════════════════════ -->
+  <div id="tab-config" class="tab-panel hidden">
+
+    <div class="section-card">
+      <h2>Couleurs de l'interface</h2>
+      <p style="font-size:0.85rem;color:var(--gris-text);margin-bottom:20px">
+        Ces couleurs s'appliquent sur la page de la roulette après avoir cliqué <strong>Sauvegarder</strong>.
+      </p>
+
+      <div class="config-grid">
+        <div class="config-item">
+          <label for="cfgSpin">Bouton « Tourner »</label>
+          <input type="color" id="cfgSpin" value="#6FBF4A">
+        </div>
+        <div class="config-item">
+          <label for="cfgReset">Bouton « Réinitialiser »</label>
+          <input type="color" id="cfgReset" value="#8E9490">
+        </div>
+        <div class="config-item">
+          <label for="cfgBg">Arrière-plan de la page</label>
+          <input type="color" id="cfgBg" value="#F4F5F4">
+        </div>
+        <div class="config-item">
+          <label for="cfgTitle">Couleur du titre</label>
+          <input type="color" id="cfgTitle" value="#0B0D0C">
+        </div>
+      </div>
+
+      <button id="saveConfig" class="btn btn-green">💾 Sauvegarder la configuration</button>
+
+      <p style="font-size:0.78rem;color:var(--gris-text);margin-top:16px">
+        Pour ajouter une <strong>image d'arrière-plan</strong>, ouvrez <code>CSS/style.css</code> et ajoutez :<br>
+        <code>body { background-image: url('../images/fond.jpg'); background-size: cover; }</code>
+      </p>
+    </div>
+
+  </div><!-- #tab-config -->
+
+
+  <!-- ══════════════════════════════════════
+       ONGLET 4 – STATISTIQUES
+  ══════════════════════════════════════ -->
+  <div id="tab-stats" class="tab-panel hidden">
+
+    <div class="section-card">
+      <h2>Statistiques des lots</h2>
+      <div id="statsContainer">
+        <p class="empty-row">Aucune participation enregistrée.</p>
+      </div>
+    </div>
+
+  </div><!-- #tab-stats -->
+
+</div><!-- .admin-wrapper -->
+
+<!-- Toast notification -->
+<div id="toast" aria-live="polite"></div>
+
+<script src="JS/shared.js"></script>
+<script src="JS/admin.js"></script>
+</body>
+</html>

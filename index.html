@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roulette – Tentez votre chance !</title>
+    <!-- Polices (fallback système si hors ligne) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="CSS/style.css" />
+  </head>
+
+  <body>
+     <div class="page-wrapper">
+             <!-- ── En-tête ── -->
+    <!-- ──<header class="site-header">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true"></div>
+          <div>
+            <div class="brand-title">Tentez votre chance !</div>
+            <div class="brand-sub">Faites tourner la roue et découvrez votre lot</div>
+          </div>
+        </div>
+      </header>── -->
+      <!-- ── Corps principal ── -->
+      <main class="main-layout">
+        <!-- Visuel -->
+        <section class="visual-section" aria-label="Visuel promotionnel">
+          <img src="img/background_mtl.png" alt="Visuel promotionnel" class="visual-img" />
+        </section>
+
+        <!-- Roue -->
+ <section class="wheel-section" aria-label="Roue de la fortune">
+
+  <div class="wheel-header">
+
+    <div class="brand-title">
+      Tentez votre chance !
+    </div>
+
+    <div class="brand-sub">
+      Faites tourner la roue et découvrez votre lot
+    </div>
+
+  </div>
+
+  <div class="wheel-wrapper">
+            <!-- Pointeur fixe en haut -->
+            <div class="pointer" aria-hidden="true"></div>
+            <canvas
+              id="wheelCanvas"
+              width="510"
+              height="510"
+              role="img"
+              aria-label="Roue interactive avec les lots disponibles"
+            >
+            </canvas>
+          </div>
+        </section>
+
+        <!-- Formulaire -->
+        <aside class="form-section">
+           <div class="form-logo">
+          <img src="img/logo_pn.png" alt="Logo" />
+           </div>
+          <div class="card">
+           
+            <h2 class="card-title">Participez !</h2>
+
+            <!-- Nom -->
+            <div class="form-group">
+              <label for="nameInput"
+                >Nom <span style="color: var(--gris-text); font-weight: 400">(optionnel)</span></label
+              >
+              <input type="text" id="nameInput" placeholder="Votre nom" autocomplete="name" />
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label for="emailInput">Adresse email <span class="required">*</span></label>
+              <input
+                type="email"
+                id="emailInput"
+                placeholder="info@printempsnumerique.ca"
+                autocomplete="email"
+                aria-required="true"
+                aria-describedby="errorMsg"
+              />
+              <span id="errorMsg" class="error-msg hidden" role="alert" aria-live="polite"> </span>
+            </div>
+
+            <!-- Boutons -->
+            <button id="spinBtn" class="btn btn-primary" aria-label="Faire tourner la roue">Tourner</button>
+            <button id="resetBtn" class="btn btn-secondary" aria-label="Réinitialiser le formulaire">
+              Réinitialiser
+            </button>
+
+            <!-- Résultat -->
+            <div id="resultBox" class="result-box hidden" role="status" aria-live="polite" aria-atomic="true">
+              <div class="result-label">🎉 Félicitations !</div>
+              <div id="resultText" class="result-text"></div>
+            </div>
+          </div>
+          <!-- .card -->
+
+          <a href="admin.html" class="admin-link">Console d'administration →</a>
+        </aside>
+      </main>
+      <!-- .main-layout -->
+    </div>
+    <!-- .page-wrapper -->
+
+    <div id="winPopup" class="win-popup hidden">
+
+  <div class="win-popup-content">
+
+    <div class="popup-emoji">
+      🎉
+    </div>
+
+    <div class="popup-title">
+      Vous avez gagné !
+    </div>
+
+    <div id="popupResult" class="popup-result">
+    </div>
+
+    <button id="closePopupBtn" class="popup-btn">
+      Fermer
+    </button>
+
+  </div>
+
+</div>
+    <script src="https://cdn.jsdelivr.net/npm/@hiseb/confetti@2.1.0/dist/confetti.min.js"></script>
+    <audio id="winSound" preload="auto">
+  <source src="audio/win.mp3" type="audio/mpeg">
+</audio>
+    <script src="JS/shared.js"></script>
+
+    <script src="JS/app.js"></script>
+  </body>
+</html>
